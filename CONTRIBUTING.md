@@ -1,6 +1,6 @@
 # Contributing
 
-Reports from other hardware, macOS versions, and CrossCore releases are useful.
+Reports from other hardware, macOS versions, and DAIBLOS CORE releases are useful.
 Please include the output of `./scripts/diagnose.sh`, the source app version and
 build number, Mac model, macOS version, and whether the updater moved beyond its
 initial screen, login completed, and a battle launched.

@@ -1,8 +1,9 @@
-# CrossCore Mac Compatibility
+# DAIBLOS CORE Mac Compatibility
 
 This repository contains a local compatibility tool for the iPad build of
-CrossCore (交错战线) running on Apple silicon Macs. It exists because the
-unmodified App Store build can remain stuck on the loading screen.
+DAIBLOS CORE (formerly CrossCore / 交错战线) running on Apple silicon Macs. It
+exists because the unmodified App Store build can remain stuck on the loading
+screen.
 
 The tool works on an app that is already installed from the App Store. It
 creates a separate compatibility copy, changes two CRIWARE audio switches,
@@ -19,7 +20,7 @@ identity, or decrypted IPA.
 
 Validated on 2026-12-10 with:
 
-- CrossCore 3.5.1 build 45 (`com.megagame.CrossCoreI`)
+- DAIBLOS CORE 3.5.1 build 45 (`com.megagame.CrossCoreI`, legacy bundle ID)
 - Unity 2022.3.62f2c1, IL2CPP
 - macOS 27.2.1, Apple silicon
 
@@ -62,19 +63,19 @@ xcode-select --install
 ./scripts/apply.sh --source /Applications/DAIBLOSCORE.app
 ```
 
-The default output is `~/Applications/CrossCore-Mac-Compat.app`. You can choose
+The default output is `~/Applications/DAIBLOS-CORE-Mac-Compat.app`. You can choose
 another destination:
 
 ```bash
 ./scripts/apply.sh \
   --source /Applications/DAIBLOSCORE.app \
-  --output "$HOME/Applications/CrossCore-Mac-Compat.app"
+  --output "$HOME/Applications/DAIBLOS-CORE-Mac-Compat.app"
 ```
 
 4. Open the compatibility copy from Finder or run:
 
 ```bash
-open "$HOME/Applications/CrossCore-Mac-Compat.app"
+open "$HOME/Applications/DAIBLOS-CORE-Mac-Compat.app"
 ```
 
 The updater may require several gigabytes of free space and a long download.
@@ -100,7 +101,7 @@ The source app is never modified.
 Quit the compatibility copy and move this file to the Trash:
 
 ```text
-~/Applications/CrossCore-Mac-Compat.app
+~/Applications/DAIBLOS-CORE-Mac-Compat.app
 ```
 
 No rollback edits to the original App Store app are needed.
@@ -149,7 +150,8 @@ sent to the developer.
 
 ## License and disclaimer
 
-The scripts in this repository are released under the MIT License. CrossCore,
-Unity, CRIWARE, PlayCover, and all related trademarks and software belong to
-their respective owners. This project is not affiliated with or endorsed by
-the game developer, Apple, Unity, or CRI Middleware.
+The scripts in this repository are released under the MIT License. DAIBLOS
+CORE (formerly CrossCore / 交错战线), Unity, CRIWARE, PlayCover, and all related
+trademarks and software belong to their respective owners. This project is not
+affiliated with or endorsed by the game developer, Apple, Unity, or CRI
+Middleware.

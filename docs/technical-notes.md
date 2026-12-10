@@ -2,8 +2,8 @@
 
 ## Observed failure in the unmodified app
 
-Repeated process samples of CrossCore 3.5.1 build 45 on macOS 27.2.1 reached a
-wait involving these frames:
+Repeated process samples of DAIBLOS CORE 3.5.1 build 45 on macOS 27.2.1 reached
+a wait involving these frames:
 
 ```text
 UnityFramework

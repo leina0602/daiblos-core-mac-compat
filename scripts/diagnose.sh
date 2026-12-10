@@ -7,12 +7,12 @@ if [[ -z "$pid" ]]; then
 fi
 
 if [[ -z "$pid" ]]; then
-  print -u2 "CrossCore is not running. Start the affected app, then rerun this script."
+  print -u2 "DAIBLOS CORE is not running. Start the affected app, then rerun this script."
   exit 1
 fi
 
 stamp="$(date '+%Y%m%d-%H%M%S')"
-out="$HOME/Desktop/crosscore-diagnostics-$stamp"
+out="$HOME/Desktop/daiblos-core-diagnostics-$stamp"
 mkdir -p "$out"
 
 print "Collecting diagnostics for PID $pid into $out"

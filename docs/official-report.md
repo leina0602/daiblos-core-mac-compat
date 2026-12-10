@@ -1,9 +1,9 @@
-# 交错战线 Mac 启动兼容性反馈
+# DAIBLOS CORE（原名《交错战线》/CrossCore）Mac 启动兼容性反馈
 
 ## 现象
 
-《交错战线》iPad 版 3.5.1（45）在 Apple 芯片 Mac 上直接运行时，多次卡在
-启动界面。实际运行环境为 macOS 27.2.1，客户端使用 Unity
+DAIBLOS CORE（原名《交错战线》/CrossCore）iPad 版 3.5.1（45）在 Apple
+芯片 Mac 上直接运行时，多次卡在启动界面。实际运行环境为 macOS 27.2.1，客户端使用 Unity
 2022.3.62f2c1 与 IL2CPP。
 
 ## 已验证的现场证据

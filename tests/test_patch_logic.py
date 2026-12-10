@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 MODULE_PATH = Path(__file__).resolve().parent.parent / "scripts" / "apply.py"
-SPEC = importlib.util.spec_from_file_location("crosscore_apply", MODULE_PATH)
+SPEC = importlib.util.spec_from_file_location("daiblos_core_apply", MODULE_PATH)
 assert SPEC and SPEC.loader
 APPLY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(APPLY)

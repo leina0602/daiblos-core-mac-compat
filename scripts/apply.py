@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a local Mac compatibility copy of an installed CrossCore app."""
+"""Create a local Mac compatibility copy of an installed DAIBLOS CORE app."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ class PatchError(RuntimeError):
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Create a separate Mac compatibility copy of CrossCore from the "
+            "Create a separate Mac compatibility copy of DAIBLOS CORE from the "
             "user's existing App Store installation."
         )
     )
@@ -59,12 +59,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path.home() / "Applications" / "CrossCore-Mac-Compat.app",
+        default=Path.home() / "Applications" / "DAIBLOS-CORE-Mac-Compat.app",
         help="Destination for the generated compatibility copy",
     )
     parser.add_argument(
         "--display-name",
-        default="CrossCore Mac Compat",
+        default="DAIBLOS CORE Mac Compat",
         help="Finder display name for the generated copy",
     )
     parser.add_argument(
@@ -114,7 +114,7 @@ def find_inner_bundle(source: Path) -> Path:
         if (candidate / "Data" / "level0").is_file() and (candidate / "Info.plist").is_file():
             return candidate
     raise PatchError(
-        "Could not find the CrossCore app bundle. Pass either the outer "
+        "Could not find the DAIBLOS CORE app bundle. Pass either the outer "
         "/Applications/DAIBLOSCORE.app or its Wrapper/DAIBLOSCORE.app."
     )
 
@@ -137,7 +137,7 @@ def validate_source(bundle: Path, allow_unsupported: bool) -> Dict[str, object]:
     build = str(info.get("CFBundleVersion", ""))
     if (version, build) not in SUPPORTED_VERSIONS and not allow_unsupported:
         raise PatchError(
-            "CrossCore {} ({}) is not in the tested version list. Existing "
+            "DAIBLOS CORE {} ({}) is not in the tested version list. Existing "
             "versions: {}. Use --allow-unsupported only after reviewing the "
             "script and testing with a disposable account.".format(
                 version or "unknown",
@@ -356,7 +356,7 @@ def write_manifest(
     patches: Dict[str, object],
 ) -> None:
     payload = {
-        "tool": "CrossCore Mac Compatibility",
+        "tool": "DAIBLOS CORE Mac Compatibility",
         "bundle_id": BUNDLE_ID,
         "source": str(source),
         "output": str(output),
@@ -409,7 +409,7 @@ def main() -> int:
         created = True
         audio_patch = patch_sonic_sync(output / "Data" / "level0")
         info_patch = patch_info(output, args.display_name)
-        with tempfile.TemporaryDirectory(prefix="crosscore-compat-") as temp:
+        with tempfile.TemporaryDirectory(prefix="daiblos-core-compat-") as temp:
             temp_dir = Path(temp)
             compile_launcher(repo_root, output / "DAIBLOSCORE")
             platform_patch = patch_catalyst_platform(

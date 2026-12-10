@@ -3,7 +3,7 @@
 *.ipa
 *.dSYM/
 *.log
-CrossCore-Mac-Compat.app
+DAIBLOS-CORE-Mac-Compat.app
 diagnostics-*/
 __pycache__/
 *.pyc

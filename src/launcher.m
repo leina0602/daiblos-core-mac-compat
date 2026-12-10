@@ -18,7 +18,7 @@ int main(int argc, char **argv) {
 
         if (!bundle || (![bundle isLoaded] && ![bundle loadAndReturnError:&error])) {
             os_log_error(OS_LOG_DEFAULT,
-                "CrossCore compatibility launcher: %{public}s",
+                "DAIBLOS CORE compatibility launcher: %{public}s",
                 error.localizedDescription.UTF8String ?: "UnityFramework bundle not found");
             return 1;
         }
@@ -26,7 +26,7 @@ int main(int argc, char **argv) {
         Class frameworkClass = bundle.principalClass;
         if (!frameworkClass || ![frameworkClass respondsToSelector:@selector(getInstance)]) {
             os_log_error(OS_LOG_DEFAULT,
-                "CrossCore compatibility launcher: missing UnityFramework entry point");
+                "DAIBLOS CORE compatibility launcher: missing UnityFramework entry point");
             return 2;
         }
 
@@ -35,7 +35,7 @@ int main(int argc, char **argv) {
             [framework setExecuteHeader:(const struct mach_header *)&_mh_execute_header];
         }
 
-        os_log(OS_LOG_DEFAULT, "CrossCore compatibility launcher: starting UnityFramework");
+        os_log(OS_LOG_DEFAULT, "DAIBLOS CORE compatibility launcher: starting UnityFramework");
         [framework runUIApplicationMainWithArgc:argc argv:argv];
     }
     return 0;
