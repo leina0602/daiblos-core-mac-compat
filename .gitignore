@@ -1,0 +1,10 @@
+.DS_Store
+*.app/
+*.ipa
+*.dSYM/
+*.log
+CrossCore-Mac-Compat.app
+diagnostics-*/
+__pycache__/
+*.pyc
+build/

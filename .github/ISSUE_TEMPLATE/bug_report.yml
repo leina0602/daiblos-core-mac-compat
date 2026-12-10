@@ -1,0 +1,51 @@
+name: Compatibility report
+description: Report a build or launch result for another Mac or game version.
+title: "[compat] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove account details, local usernames, IP addresses, and other private data before posting logs. Do not upload game files or generated `.app` bundles.
+  - type: input
+    id: game
+    attributes:
+      label: Game version and build
+      placeholder: 3.5.1 (45)
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      placeholder: Mac model, chip, memory, macOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Furthest successful step
+      options:
+        - Build failed
+        - App launches, stuck before agreement
+        - Agreement screen
+        - Resource updater
+        - Login
+        - Main menu
+        - Battle and gameplay
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Error and steps tried
+      placeholder: Include the exact error and commands used.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized relevant log lines
+      description: Attach a small excerpt or a sanitized diagnostics archive.
+    validations:
+      required: false
